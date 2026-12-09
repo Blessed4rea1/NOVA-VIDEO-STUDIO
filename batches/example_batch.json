@@ -1,0 +1,38 @@
+{
+  "batch_name": "nova_links_launch_week",
+  "defaults": {
+    "music": "auto",
+    "cta_sub": "novalinksmedia.com"
+  },
+  "videos": [
+    {
+      "title": "Why Luxury Brands Partner With Creators",
+      "style": "luxury_business",
+      "category": "business",
+      "script": "Luxury brands are rethinking how they reach new audiences. Creators bring *trust* that traditional advertising struggles to buy. The smartest campaigns pair premium storytelling with authentic voices. The result is attention that turns into loyalty. NOVA LINKS builds those partnerships for ambitious brands."
+    },
+    {
+      "title": "3 Signs Your Influencer Campaign Will Work",
+      "style": "influencer_marketing",
+      "voice": "en-GB-LibbyNeural",
+      "script": "Here are three signs your influencer campaign will work. One, the creator already talks about your category. Two, their audience saves and shares, not just likes. Three, you agree on clear goals before anyone posts. Get these right and the results follow."
+    },
+    {
+      "title": "How AI Is Changing Marketing",
+      "style": "ai_technology",
+      "category": "technology",
+      "script": "Artificial intelligence is changing marketing faster than most teams realise. It can draft ideas, test headlines and analyse results in minutes. But strategy and taste still belong to people. Use AI for speed, and keep humans in charge of the *story*."
+    },
+    {
+      "title": "Discipline Beats Motivation",
+      "style": "motivational",
+      "topic": "discipline beats motivation"
+    },
+    {
+      "title": "The Creator Economy in 60 Seconds",
+      "style": "creator_economy",
+      "voice": "en-GB-MaisieNeural",
+      "script": "The creator economy is now a serious business. Creators earn from brand deals, products, memberships and courses. Brands pay for *trust* and reach. The winners treat content like a company, with a plan, a voice and consistent output."
+    }
+  ]
+}

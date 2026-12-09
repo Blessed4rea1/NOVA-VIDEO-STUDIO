@@ -1,0 +1,72 @@
+{
+  "id": "cinematic_story",
+  "name": "Cinematic Storytelling",
+  "description": "Moody, slow storytelling with long dissolves, deep grade and serif titles.",
+  "voice": "en-GB-ThomasNeural",
+  "rate": "-8%",
+  "pitch": "-2Hz",
+  "categories": [
+    "cinematic",
+    "lifestyle"
+  ],
+  "keywords": [
+    "cinematic",
+    "landscape",
+    "night",
+    "rain",
+    "forest",
+    "road",
+    "silhouette",
+    "ocean"
+  ],
+  "search_terms": [
+    "cinematic landscape",
+    "rainy night city",
+    "foggy forest"
+  ],
+  "music_mood": "ambient",
+  "music_volume": 0.2,
+  "transitions": [
+    "dissolve",
+    "fadeblack",
+    "fade"
+  ],
+  "transition_duration": 0.9,
+  "motion": "slow",
+  "grade": {
+    "contrast": 1.1,
+    "saturation": 0.8,
+    "brightness": -0.05,
+    "vignette": true
+  },
+  "captions": {
+    "mode": "emphasis",
+    "max_words": 4,
+    "max_chars": 24,
+    "uppercase": false,
+    "font": "Montserrat Bold",
+    "font_size": 76
+  },
+  "title": {
+    "eyebrow": "A NOVA LINKS STORY",
+    "serif": true,
+    "seconds": 3.5
+  },
+  "end_card": {
+    "cta": "Every brand has a story",
+    "sub": "Let us tell yours"
+  },
+  "scene": {
+    "min": 3.0,
+    "max": 6.5
+  },
+  "topic_script": [
+    [
+      "{Topic}.",
+      "It began quietly, the way the most important stories often do.",
+      "One decision, made on an ordinary day, changed everything that followed.",
+      "Because every great journey starts with a single *choice*.",
+      "What will yours be?"
+    ]
+  ]
+}

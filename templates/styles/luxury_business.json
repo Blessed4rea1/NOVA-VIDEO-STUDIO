@@ -1,0 +1,69 @@
+{
+  "id": "luxury_business",
+  "name": "Luxury Business Promo",
+  "description": "Slow, elegant cuts, serif titles and restrained gold emphasis for premium business promotions.",
+  "voice": "en-GB-SoniaNeural",
+  "rate": "-5%",
+  "categories": [
+    "business",
+    "cinematic",
+    "marketing"
+  ],
+  "keywords": [
+    "office",
+    "luxury",
+    "city",
+    "skyline",
+    "meeting",
+    "success",
+    "executive"
+  ],
+  "search_terms": [
+    "luxury office",
+    "city skyline night",
+    "business meeting"
+  ],
+  "music_mood": "ambient",
+  "music_volume": 0.17,
+  "transitions": [
+    "fade",
+    "dissolve",
+    "fadeblack"
+  ],
+  "transition_duration": 0.7,
+  "motion": "slow",
+  "grade": {
+    "contrast": 1.06,
+    "saturation": 0.88,
+    "brightness": -0.03,
+    "vignette": true
+  },
+  "captions": {
+    "mode": "emphasis",
+    "max_words": 3,
+    "uppercase": true,
+    "font_size": 80
+  },
+  "title": {
+    "eyebrow": "NOVA LINKS",
+    "serif": true
+  },
+  "end_card": {
+    "cta": "Elevate your brand",
+    "sub": "Book a strategy call"
+  },
+  "scene": {
+    "min": 2.8,
+    "max": 6.0
+  },
+  "topic_script": [
+    [
+      "{Topic}.",
+      "Premium brands are not built by accident.",
+      "They are built through precision, consistency and *strategy*.",
+      "Every detail communicates value before a single word is spoken.",
+      "At NOVA LINKS, we craft campaigns that position you at the top.",
+      "Elevate your brand today."
+    ]
+  ]
+}

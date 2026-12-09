@@ -1,0 +1,4 @@
+edge-tts>=6.1.9
+Pillow>=9.0
+requests>=2.25
+python-dotenv>=0.19

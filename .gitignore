@@ -1,0 +1,18 @@
+.env
+
+# added by NOVA VIDEO STUDIO v2 upgrade
+.env.*
+!.env.example
+*.key
+.venv/
+__pycache__/
+*.pyc
+output/
+voices/*.mp3
+voices/*.wav
+assets/footage/**/*.mp4
+assets/footage/**/*.mov
+assets/footage/**/*.webm
+assets/footage/.probe_cache.json
+assets/generated/
+backups/

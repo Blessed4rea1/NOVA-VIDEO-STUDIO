@@ -1,0 +1,68 @@
+{
+  "id": "motivational",
+  "name": "Motivational",
+  "description": "Punchy, high-energy captions, dramatic cinematic footage, strong pacing.",
+  "voice": "en-GB-RyanNeural",
+  "rate": "-3%",
+  "pitch": "-2Hz",
+  "categories": [
+    "cinematic",
+    "lifestyle"
+  ],
+  "keywords": [
+    "mountain",
+    "sunrise",
+    "running",
+    "training",
+    "ocean",
+    "storm",
+    "climb"
+  ],
+  "search_terms": [
+    "sunrise mountain",
+    "athlete training",
+    "ocean waves cinematic"
+  ],
+  "music_mood": "epic",
+  "music_volume": 0.2,
+  "transitions": [
+    "fadeblack",
+    "fade",
+    "circleopen"
+  ],
+  "transition_duration": 0.5,
+  "motion": "medium",
+  "grade": {
+    "contrast": 1.1,
+    "saturation": 0.9,
+    "brightness": -0.04,
+    "vignette": true
+  },
+  "captions": {
+    "mode": "karaoke",
+    "max_words": 2,
+    "uppercase": true,
+    "font_size": 94
+  },
+  "title": {
+    "eyebrow": "MINDSET",
+    "serif": true
+  },
+  "end_card": {
+    "cta": "Keep going",
+    "sub": "Follow for daily motivation"
+  },
+  "scene": {
+    "min": 2.0,
+    "max": 4.5
+  },
+  "topic_script": [
+    [
+      "{Topic}.",
+      "Nobody is coming to do it for you.",
+      "Every early morning, every quiet sacrifice, every small step counts.",
+      "*Discipline* will carry you when motivation fades.",
+      "Start today. Your future self is watching."
+    ]
+  ]
+}

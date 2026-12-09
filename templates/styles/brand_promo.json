@@ -1,0 +1,57 @@
+{
+  "id": "brand_promo",
+  "name": "Brand Promotional",
+  "description": "Versatile brand showcase with bold title card and prominent end card call to action.",
+  "voice": "en-GB-LibbyNeural",
+  "rate": "+0%",
+  "categories": [
+    "marketing",
+    "business",
+    "lifestyle"
+  ],
+  "keywords": [
+    "brand",
+    "product",
+    "team",
+    "customer",
+    "quality",
+    "shopping"
+  ],
+  "search_terms": [
+    "product showcase",
+    "happy customers",
+    "creative team"
+  ],
+  "music_mood": "pulse",
+  "music_volume": 0.18,
+  "transitions": [
+    "circleopen",
+    "fade",
+    "smoothup"
+  ],
+  "transition_duration": 0.55,
+  "motion": "medium",
+  "captions": {
+    "mode": "emphasis",
+    "max_words": 3,
+    "uppercase": true,
+    "font_size": 86
+  },
+  "title": {
+    "eyebrow": "INTRODUCING",
+    "serif": true
+  },
+  "end_card": {
+    "cta": "Discover more",
+    "sub": "Visit our website"
+  },
+  "topic_script": [
+    [
+      "Introducing {topic}.",
+      "Designed for people who expect more.",
+      "Every detail has been considered, from the first impression to the final result.",
+      "Experience the *difference* for yourself.",
+      "Discover more today."
+    ]
+  ]
+}

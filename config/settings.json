@@ -1,0 +1,57 @@
+{
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "crf": 20,
+    "preset": "veryfast",
+    "audio_bitrate": "192k",
+    "lead_in": 0.35,
+    "tail": 0.7,
+    "end_card_seconds": 3.0,
+    "title_card_seconds": 3.0,
+    "loudness_lufs": -14
+  },
+  "tts": {
+    "engines": [
+      "edge",
+      "sapi"
+    ],
+    "default_voice": "en-GB-SoniaNeural"
+  },
+  "footage": {
+    "auto_download": true,
+    "clips_per_download": 6,
+    "max_file_mb": 30,
+    "preferred_sizes": [
+      "large",
+      "medium"
+    ],
+    "min_height": 720
+  },
+  "music": {
+    "default_volume": 0.18
+  },
+  "verify": {
+    "full_decode": true
+  },
+  "ai_video": {
+    "enabled": false,
+    "provider": "none",
+    "allow_paid_usage": false,
+    "max_clips_per_video": 1,
+    "clip_seconds": 5,
+    "replicate": {
+      "model": "",
+      "input": {
+        "prompt": "{prompt}"
+      }
+    },
+    "fal": {
+      "model": "",
+      "input": {
+        "prompt": "{prompt}"
+      }
+    }
+  }
+}

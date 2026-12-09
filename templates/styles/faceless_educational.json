@@ -1,0 +1,57 @@
+{
+  "id": "faceless_educational",
+  "name": "Faceless Educational",
+  "description": "Clear, paced explainer with karaoke captions and simple transitions.",
+  "voice": "en-GB-LibbyNeural",
+  "rate": "+0%",
+  "categories": [
+    "technology",
+    "business",
+    "lifestyle"
+  ],
+  "keywords": [
+    "learning",
+    "study",
+    "laptop",
+    "notes",
+    "explain",
+    "data"
+  ],
+  "search_terms": [
+    "studying laptop",
+    "writing notes",
+    "online learning"
+  ],
+  "music_mood": "ambient",
+  "music_volume": 0.14,
+  "transitions": [
+    "smoothleft",
+    "fade",
+    "smoothup"
+  ],
+  "transition_duration": 0.5,
+  "motion": "slow",
+  "captions": {
+    "mode": "karaoke",
+    "max_words": 3,
+    "uppercase": false,
+    "font_size": 82
+  },
+  "title": {
+    "eyebrow": "EXPLAINED",
+    "serif": false
+  },
+  "end_card": {
+    "cta": "Follow to learn more",
+    "sub": "New lessons every week"
+  },
+  "topic_script": [
+    [
+      "Here is {topic}, explained in under a minute.",
+      "First, understand the core idea, because everything else builds on it.",
+      "Second, look at a real example and notice what actually changes.",
+      "Third, apply it once yourself. That is where real learning happens.",
+      "Save this, and follow for more simple explanations."
+    ]
+  ]
+}

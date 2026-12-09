@@ -1,0 +1,58 @@
+{
+  "id": "influencer_marketing",
+  "name": "Influencer Marketing",
+  "description": "Polished agency-style promo for influencer campaigns and brand partnerships.",
+  "voice": "en-GB-SoniaNeural",
+  "rate": "+0%",
+  "categories": [
+    "marketing",
+    "lifestyle",
+    "business"
+  ],
+  "keywords": [
+    "influencer",
+    "social",
+    "phone",
+    "brand",
+    "campaign",
+    "audience",
+    "fashion"
+  ],
+  "search_terms": [
+    "influencer smartphone",
+    "social media marketing",
+    "brand photoshoot"
+  ],
+  "music_mood": "pulse",
+  "music_volume": 0.17,
+  "transitions": [
+    "fade",
+    "smoothleft",
+    "dissolve"
+  ],
+  "transition_duration": 0.55,
+  "motion": "slow",
+  "captions": {
+    "mode": "karaoke",
+    "max_words": 3,
+    "uppercase": true,
+    "font_size": 86
+  },
+  "title": {
+    "eyebrow": "NOVA LINKS",
+    "serif": true
+  },
+  "end_card": {
+    "cta": "Launch your campaign",
+    "sub": "Influencer marketing that converts"
+  },
+  "topic_script": [
+    [
+      "{Topic}.",
+      "Influencer marketing works when the creator genuinely fits the brand.",
+      "The right partnership builds *trust* that paid ads struggle to buy.",
+      "Measure saves, shares and conversions, not just views.",
+      "NOVA LINKS connects brands with creators who deliver."
+    ]
+  ]
+}

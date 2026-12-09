@@ -1,0 +1,62 @@
+{
+  "id": "creator_economy",
+  "name": "Creator Economy",
+  "description": "Energetic lifestyle footage for creators, monetisation and audience growth topics.",
+  "voice": "en-GB-MaisieNeural",
+  "rate": "+4%",
+  "categories": [
+    "lifestyle",
+    "marketing",
+    "technology"
+  ],
+  "keywords": [
+    "creator",
+    "camera",
+    "phone",
+    "social",
+    "content",
+    "influencer",
+    "studio"
+  ],
+  "search_terms": [
+    "content creator filming",
+    "smartphone social media",
+    "vlogger camera"
+  ],
+  "music_mood": "pulse",
+  "music_volume": 0.18,
+  "transitions": [
+    "slideleft",
+    "smoothleft",
+    "fade"
+  ],
+  "transition_duration": 0.4,
+  "motion": "medium",
+  "captions": {
+    "mode": "karaoke",
+    "max_words": 3,
+    "uppercase": true,
+    "font_size": 88
+  },
+  "title": {
+    "eyebrow": "CREATOR ECONOMY",
+    "serif": false
+  },
+  "end_card": {
+    "cta": "Grow with NOVA LINKS",
+    "sub": "Creators: let's work together"
+  },
+  "scene": {
+    "min": 2.0,
+    "max": 4.5
+  },
+  "topic_script": [
+    [
+      "{Topic}.",
+      "The creator economy rewards consistency over perfection.",
+      "Pick one platform, post with intention, and study what your audience saves.",
+      "Brands are looking for creators with *trust*, not just followers.",
+      "Follow for more creator growth tips."
+    ]
+  ]
+}

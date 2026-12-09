@@ -1,0 +1,64 @@
+{
+  "id": "ai_technology",
+  "name": "AI and Technology",
+  "description": "Modern tech look, quick smooth slides, gold highlights on key terms.",
+  "voice": "en-GB-ThomasNeural",
+  "rate": "+2%",
+  "categories": [
+    "technology",
+    "business"
+  ],
+  "keywords": [
+    "technology",
+    "computer",
+    "code",
+    "data",
+    "digital",
+    "network",
+    "robot",
+    "circuit"
+  ],
+  "search_terms": [
+    "technology data",
+    "coding screen",
+    "digital network"
+  ],
+  "music_mood": "pulse",
+  "music_volume": 0.16,
+  "transitions": [
+    "smoothup",
+    "slideleft",
+    "fade"
+  ],
+  "transition_duration": 0.45,
+  "motion": "slow",
+  "grade": {
+    "contrast": 1.08,
+    "saturation": 0.85,
+    "brightness": -0.03,
+    "vignette": true
+  },
+  "captions": {
+    "mode": "karaoke",
+    "max_words": 3,
+    "uppercase": true,
+    "font_size": 84
+  },
+  "title": {
+    "eyebrow": "AI  |  TECH",
+    "serif": false
+  },
+  "end_card": {
+    "cta": "Stay ahead of AI",
+    "sub": "Follow for weekly tech insights"
+  },
+  "topic_script": [
+    [
+      "{Topic}.",
+      "Artificial intelligence is changing how businesses work, faster than most people realise.",
+      "The opportunity is not the technology itself. It is how quickly you *adapt*.",
+      "Start with one repetitive task and automate it this week.",
+      "Follow for practical AI insights."
+    ]
+  ]
+}

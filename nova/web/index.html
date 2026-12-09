@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA VIDEO STUDIO</title>
+<style>
+  :root { --navy:#0B1730; --gold:#D4AF37; --white:#FFFFFF; --navy2:#13213f; --line:rgba(212,175,55,.35); }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--navy); color:var(--white); font:15px/1.5 "Segoe UI", Arial, sans-serif; }
+  header { padding:22px 32px; border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:16px; }
+  header h1 { margin:0; font:600 26px Georgia, "Times New Roman", serif; letter-spacing:.18em; }
+  header span { color:var(--gold); letter-spacing:.3em; font-size:12px; }
+  main { display:grid; grid-template-columns: minmax(340px, 460px) 1fr; gap:24px; padding:24px 32px; }
+  @media (max-width: 980px){ main { grid-template-columns:1fr; } }
+  section { background:var(--navy2); border:1px solid var(--line); border-radius:10px; padding:20px; margin-bottom:24px; }
+  h2 { margin:0 0 14px; font:600 15px "Segoe UI", Arial; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); }
+  label { display:block; font-size:12px; letter-spacing:.08em; text-transform:uppercase; opacity:.8; margin:12px 0 4px; }
+  input, select, textarea { width:100%; padding:9px 11px; border-radius:6px; border:1px solid var(--line);
+    background:var(--navy); color:var(--white); font:inherit; }
+  textarea { min-height:150px; resize:vertical; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  button { background:var(--gold); color:var(--navy); border:0; border-radius:6px; padding:10px 18px; font-weight:700;
+    letter-spacing:.08em; cursor:pointer; margin-top:16px; }
+  button.ghost { background:transparent; color:var(--gold); border:1px solid var(--gold); }
+  button:disabled { opacity:.5; cursor:default; }
+  .hint { font-size:12px; opacity:.7; margin-top:6px; }
+  .job { border-top:1px solid var(--line); padding:12px 0; }
+  .job:first-child { border-top:0; }
+  .bar { height:6px; background:var(--navy); border-radius:3px; overflow:hidden; margin:6px 0; }
+  .bar > div { height:100%; background:var(--gold); transition:width .4s; }
+  .state { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); }
+  .err { color:var(--white); opacity:.85; font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:14px; }
+  .card { background:var(--navy); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .card video { width:100%; aspect-ratio:9/16; background:#000; display:block; }
+  .card div { padding:8px 10px; font-size:12px; word-break:break-word; }
+  .card a { color:var(--gold); }
+  .pill { display:inline-block; border:1px solid var(--line); border-radius:12px; padding:2px 9px; font-size:12px; margin:2px 4px 2px 0; }
+</style>
+</head>
+<body>
+<header><h1>NOVA VIDEO STUDIO</h1><span>NOVA LINKS</span></header>
+<main>
+  <div>
+    <section>
+      <h2>New video</h2>
+      <label>Topic</label>
+      <input id="topic" placeholder="e.g. Why brands partner with creators">
+      <label>Script <span style="text-transform:none">(optional - wrap words in *asterisks* for gold emphasis)</span></label>
+      <textarea id="script" placeholder="Paste a narration script, or leave empty to use the style's template script."></textarea>
+      <input type="file" id="scriptFile" accept=".txt,.md" style="margin-top:8px">
+      <div class="row">
+        <div><label>Style</label><select id="style"></select></div>
+        <div><label>Voice</label><select id="voice"><option value="">Style default</option></select></div>
+      </div>
+      <div class="row">
+        <div><label>Number of videos</label><input id="count" type="number" min="1" max="30" value="1"></div>
+        <div><label>Music</label><select id="music"><option value="auto">Automatic</option><option value="none">No music</option></select></div>
+      </div>
+      <div class="row">
+        <div><label>Footage category</label><select id="category"><option value="">Style default</option>
+          <option>business</option><option>technology</option><option>lifestyle</option><option>cinematic</option><option>marketing</option></select></div>
+        <div><label>End card CTA</label><input id="cta" placeholder="Style default"></div>
+      </div>
+      <div class="hint" id="styleDesc"></div>
+      <button id="go">Start production</button>
+    </section>
+    <section>
+      <h2>Batch production</h2>
+      <label>Batch file (from the batches folder)</label>
+      <select id="batch"></select>
+      <button class="ghost" id="runBatch">Run batch</button>
+      <div class="hint">Add your own .json or .csv files to the <b>batches</b> folder, then refresh.</div>
+    </section>
+    <section>
+      <h2>Footage library</h2>
+      <div id="library"></div>
+      <div class="row">
+        <div><label>Search Pixabay</label><input id="dlTopic" placeholder="e.g. luxury office"></div>
+        <div><label>Category</label><select id="dlCat"><option>business</option><option>technology</option>
+          <option>lifestyle</option><option>cinematic</option><option>marketing</option></select></div>
+      </div>
+      <button class="ghost" id="dl">Download clips</button>
+      <div class="hint" id="keyHint"></div>
+    </section>
+  </div>
+  <div>
+    <section>
+      <h2>Progress</h2>
+      <div id="jobs"><div class="hint">No jobs yet.</div></div>
+    </section>
+    <section>
+      <h2>Completed videos</h2>
+      <button class="ghost" id="openOut" style="margin:0 0 14px">Open output folder</button>
+      <div class="grid" id="outputs"></div>
+    </section>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let styles = [];
+async function api(path, body) {
+  const r = await fetch(path, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {});
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+function esc(s){ return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+async function loadInfo() {
+  const info = await api("/api/info");
+  styles = info.styles;
+  $("style").innerHTML = styles.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+  $("voice").innerHTML = `<option value="">Style default</option>` + info.voices.map(v => `<option value="${v.id}">${esc(v.name)}</option>`).join("");
+  $("music").innerHTML = `<option value="auto">Automatic</option><option value="none">No music</option>` + info.music.map(m => `<option>${esc(m)}</option>`).join("");
+  $("batch").innerHTML = info.batches.map(b => `<option>${esc(b)}</option>`).join("") || "<option value=''>No batch files</option>";
+  const lib = Object.entries(info.library);
+  $("library").innerHTML = lib.length ? lib.map(([k,v]) => `<span class="pill">${esc(k)}: ${v}</span>`).join("") : "<div class='hint'>No footage yet.</div>";
+  $("keyHint").textContent = info.pixabay_key ? "Pixabay key detected." : "No Pixabay key in .env - downloads are unavailable.";
+  showDesc();
+}
+function showDesc(){ const s = styles.find(x => x.id === $("style").value); $("styleDesc").textContent = s ? s.description : ""; }
+$("style").onchange = showDesc;
+$("scriptFile").onchange = e => { const f = e.target.files[0]; if (f) f.text().then(t => $("script").value = t); };
+$("go").onclick = async () => {
+  try {
+    $("go").disabled = true;
+    await api("/api/produce", {topic:$("topic").value, script:$("script").value, style:$("style").value, voice:$("voice").value,
+      count:$("count").value, music:$("music").value, category:$("category").value, cta:$("cta").value});
+    refresh();
+  } catch(e) { alert(e.message); } finally { $("go").disabled = false; }
+};
+$("runBatch").onclick = async () => { try { await api("/api/batch", {file:$("batch").value}); refresh(); } catch(e) { alert(e.message); } };
+$("dl").onclick = async () => { try { await api("/api/download", {topic:$("dlTopic").value, category:$("dlCat").value, count:6}); refresh(); } catch(e) { alert(e.message); } };
+$("openOut").onclick = () => api("/api/open", {folder:""}).catch(e => alert(e.message));
+async function cancel(id){ await api("/api/cancel", {id}); refresh(); }
+async function refresh() {
+  const jobs = await api("/api/jobs");
+  $("jobs").innerHTML = jobs.length ? jobs.map(j => `
+    <div class="job"><div><b>${esc(j.label)}</b> <span class="state">${esc(j.state)}</span>
+      ${j.state === "running" || j.state === "queued" ? `<button class="ghost" style="margin:0 0 0 8px;padding:2px 10px" onclick="cancel('${j.id}')">Stop</button>` : ""}</div>
+      <div class="bar"><div style="width:${Math.round(j.progress*100)}%"></div></div>
+      <div class="hint">${esc(j.current)} ${esc(j.message)}</div>
+      ${(j.results||[]).filter(r => r.status !== "ok").map(r => `<div class="err">Failed: ${esc(r.title)} - ${esc(r.error)}</div>`).join("")}
+      ${j.summary && j.summary.folder ? `<div class="hint">Saved in ${esc(j.summary.folder)}</div>` : ""}
+    </div>`).join("") : "<div class='hint'>No jobs yet.</div>";
+  const outs = await api("/api/outputs");
+  $("outputs").innerHTML = outs.map(o => `<div class="card"><video src="${o.url}" ${o.thumb ? `poster="${o.thumb}"` : ""} preload="none" controls></video>
+    <div>${esc(o.name)}<br>${o.size_mb} MB · ${esc(o.modified)}<br><a href="${o.url}" download>Download</a>${o.srt ? ` · <a href="${o.srt}" download>SRT</a>` : ""}</div></div>`).join("")
+    || "<div class='hint'>Finished videos appear here.</div>";
+  if (jobs.some(j => j.state === "running" || j.state === "queued")) loadInfoLater();
+}
+let infoTimer = null;
+function loadInfoLater(){ if (!infoTimer) infoTimer = setTimeout(() => { infoTimer = null; loadInfo().catch(()=>{}); }, 15000); }
+loadInfo().then(refresh);
+setInterval(() => refresh().catch(()=>{}), 2000);
+</script>
+</body>
+</html>
