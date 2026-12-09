@@ -20,6 +20,18 @@ from .utils import LOG, slugify, unique_path, write_json
 
 ProgressFn = Callable[[str, float, str], None]
 
+# Output options the render engine supports. Graphics and captions are always laid out on a
+# 1080x1920 canvas and scaled, so every resolution here keeps the same composition.
+RESOLUTIONS = {
+    "1080x1920": {"width": 1080, "height": 1920, "label": "Full HD 1080 x 1920"},
+    "720x1280": {"width": 720, "height": 1280, "label": "HD 720 x 1280 (faster, smaller files)"},
+}
+QUALITY = {
+    "high": {"crf": 18, "preset": "veryfast", "label": "High (larger files)"},
+    "standard": {"crf": 20, "preset": "veryfast", "label": "Standard"},
+    "draft": {"crf": 26, "preset": "ultrafast", "label": "Draft (fast preview)"},
+}
+
 
 def _noop(stage: str, frac: float, msg: str) -> None:
     pass
@@ -76,6 +88,10 @@ def resolve_job(job: Dict[str, Any], defaults: Optional[Dict[str, Any]] = None) 
         "auto_download": merged.get("auto_download"),
         "ai_scenes": int(merged.get("ai_scenes") or 0),
         "overwrite": bool(merged.get("overwrite", False)),
+        "resolution": str(merged.get("resolution") or ""),
+        "quality": str(merged.get("quality") or ""),
+        "target_seconds": float(merged.get("target_seconds") or 0),
+        "platform": str(merged.get("platform") or ""),
     }
 
 
@@ -141,8 +157,17 @@ def produce(job_in: Dict[str, Any], defaults: Optional[Dict[str, Any]] = None,
         ensure_dirs()
         settings = load_settings()
         brand = load_brand()
-        vcfg = settings["video"]
+        vcfg = dict(settings["video"])
         job = resolve_job(job_in, defaults)
+        if job["resolution"]:
+            if job["resolution"] not in RESOLUTIONS:
+                raise ValueError("Unsupported resolution '%s'. Choose one of: %s"
+                                 % (job["resolution"], ", ".join(RESOLUTIONS)))
+            vcfg.update(width=RESOLUTIONS[job["resolution"]]["width"], height=RESOLUTIONS[job["resolution"]]["height"])
+        if job["quality"]:
+            if job["quality"] not in QUALITY:
+                raise ValueError("Unsupported quality '%s'. Choose one of: %s" % (job["quality"], ", ".join(QUALITY)))
+            vcfg.update(crf=QUALITY[job["quality"]]["crf"], preset=QUALITY[job["quality"]]["preset"])
         style = job["style"]
         result.update({"title": job["title"], "style": style["id"], "voice": job["voice"]})
         if job["script_generated_from_topic"]:
@@ -183,7 +208,7 @@ def produce(job_in: Dict[str, Any], defaults: Optional[Dict[str, Any]] = None,
         phrases = cap.build_phrases(narration.words, int(ccfg["max_words"]), int(ccfg.get("max_chars", 20)),
                                     offset=lead_in)
         srt_path = cap.write_srt(phrases, output.with_suffix(".srt"))
-        ass_path = cap.write_ass(phrases, work / "captions.ass", vcfg["width"], vcfg["height"],
+        ass_path = cap.write_ass(phrases, work / "captions.ass", 1080, 1920,
                                  mode=ccfg.get("mode", "karaoke"), uppercase=bool(ccfg.get("uppercase", True)),
                                  font=ccfg.get("font", "Montserrat ExtraBold"),
                                  font_size=int(ccfg.get("font_size", 76)), margin_v=int(ccfg.get("margin_v", 520)),
@@ -258,6 +283,11 @@ def produce(job_in: Dict[str, Any], defaults: Optional[Dict[str, Any]] = None,
                                       plan.width, plan.height)
         if not report["ok"]:
             raise RuntimeError("Output failed checks: %s" % "; ".join(report["problems"]))
+        if job["target_seconds"] and report["duration"] > job["target_seconds"] * 1.15:
+            warnings.append("Video is %.0fs, longer than the %.0fs target%s. Shorten the script by about %d words."
+                            % (report["duration"], job["target_seconds"],
+                               (" for " + job["platform"]) if job["platform"] else "",
+                               int((report["duration"] - job["target_seconds"]) * 2.5)))
         thumb = render.extract_frame(output, min(1.6, plan.total_seconds / 3), output.with_suffix(".jpg"))
 
         footage_used = []
@@ -269,6 +299,8 @@ def produce(job_in: Dict[str, Any], defaults: Optional[Dict[str, Any]] = None,
                                  "ai_generated": bool(c.get("ai_generated", False)),
                                  "matched_keywords": c.get("matched", [])})
         meta = {"title": job["title"], "topic": job["topic"], "style": style["id"], "voice": job["voice"],
+                "platform": job["platform"], "resolution": "%dx%d" % (plan.width, plan.height),
+                "quality": job["quality"] or "settings", "target_seconds": job["target_seconds"],
                 "tts_engine": narration.engine, "captions_synced_to_speech": narration.timed,
                 "script": parsed.speech, "duration": report["duration"], "music": rel(track) if track else None,
                 "footage": footage_used, "ai_clips": ai_used,
@@ -279,7 +311,9 @@ def produce(job_in: Dict[str, Any], defaults: Optional[Dict[str, Any]] = None,
         write_json(output.with_suffix(".json"), meta)
         result.update({"status": "ok", "output": str(output), "srt": str(srt_path), "voiceover": str(voice_out),
                        "thumbnail": str(thumb) if thumb else "", "duration": report["duration"],
-                       "size_mb": report["size_mb"], "scenes": len(scenes), "music": track.name if track else "none",
+                       "size_mb": report["size_mb"], "scenes": len(scenes),
+                       "resolution": "%dx%d" % (plan.width, plan.height),
+                       "music": track.name if track else "none",
                        "captions_synced_to_speech": narration.timed, "tts_engine": narration.engine})
         shutil.rmtree(str(work), ignore_errors=True)
         progress("done", 1.0, "Finished")

@@ -6,6 +6,7 @@
 python -m unittest discover -s tests -p "test_core.py" -v   # 23 fast unit tests
 python tests/test_sync_e2e.py      # renders a video, measures caption/audio sync
 python tests/test_audio_mix.py     # renders a video, measures loudness and ducking
+python tests/test_dashboard_e2e.py # runs the dashboard server, produces a video through its API
 python studio.py selftest --render # environment check + real 10 s render with Edge-TTS
 ```
 
@@ -52,3 +53,15 @@ voices, and a 33.8-second production video rendered in 115 seconds, including li
 
 `.github/workflows/tests.yml` runs the unit tests and both render tests on Ubuntu with Python 3.9 and 3.12 on
 every push and pull request.
+
+## Dashboard end-to-end test (9 Dec 2026)
+
+`tests/test_dashboard_e2e.py` starts the real dashboard server and worker and checks:
+the page and `/api/info`; style and end-card previews; font and music serving; input validation (unknown style,
+too many videos, unsupported resolution, speed out of range, missing music, AI scenes while disabled);
+path-traversal attempts on `/music`, `/fonts` and `/media`; duplicate-submission protection (same request id,
+and identical settings while the first job is still running); and a real 720 x 1280 draft production with
+live progress stages, the finished MP4, captions, thumbnail and voiceover served back, and the video report
+recording platform, resolution and quality. Result: pass. The page itself was also driven in headless Chrome
+at 1440 x 900 and 390 x 844: a double click created one job, invalid script files were rejected, and there
+were no console errors and no horizontal scrolling on mobile.

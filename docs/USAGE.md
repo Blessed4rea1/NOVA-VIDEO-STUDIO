@@ -7,14 +7,38 @@ cd nova-video-studio
 .\.venv\Scripts\python.exe studio.py dashboard
 ```
 
-Opens `http://127.0.0.1:8765` (only reachable from your own laptop). You can:
+Opens `http://127.0.0.1:8765`, which only your own computer can reach. It has four tabs.
 
-* enter a topic, paste or load a script (.txt), pick style, voice, music, footage category, end-card CTA
-  and the number of videos, then **Start production**;
-* run any batch file in the `batches` folder;
-* download footage from Pixabay by search term and category;
-* watch progress live (and stop a running batch after the current video);
-* play, download and find finished videos (and their `.srt` captions); **Open output folder** opens Explorer.
+**New production** is a guided workspace in eight steps, with a live 9:16 monitor and summary on the right:
+
+1. **Campaign**: campaign name (becomes the output folder), title card text, topic and footage keywords.
+2. **Script**: large editor with word, character and sentence counts and an estimated spoken length. A
+   *Gold emphasis* button wraps the selected words in asterisks, and a preview shows exactly which words
+   turn gold. Drop a `.txt` file (UTF-8, up to 100 KB) on the upload area to load a script.
+3. **Style**: the eight styles as cards. Each preview is drawn by the engine itself: the style's title card,
+   colour grade and caption treatment.
+4. **Voice**: the five British voices with a play button that synthesises a real sample (needs internet),
+   plus speaking speed (-30% to +30%) and pitch (-20 Hz to +20 Hz).
+5. **Music**: automatic by mood, none, or a specific track from `assets/music` (each track can be played),
+   and the music level.
+6. **Footage**: lead category with the number of clips in each, automatic Pixabay downloads (unavailable
+   without `PIXABAY_API_KEY`), and the optional AI opening scene (unavailable unless enabled in
+   `config/settings.json`).
+7. **Output**: platform presets (TikTok, Instagram Reels, YouTube Shorts, LinkedIn) that set resolution,
+   quality and a target length and add the platform to the file name; target lengths of 15 to 90 seconds;
+   1080 x 1920 or 720 x 1280; high, standard or draft quality; 1 to 10 variations; a custom file name.
+8. **End card**: call to action and the line under it, with a live preview of the real end card, and the
+   brand details from `config/brand.json`.
+
+**Start production** checks everything on the server, refuses a second identical submission while the first is
+still running, and then shows each stage (narration, captions, footage, title and end cards, rendering, quality
+check) with the real render percentage. When it finishes, the video plays in the monitor with download links
+for the MP4, captions, voiceover and thumbnail, plus any warnings (for example, a cut that runs longer than
+the target).
+
+**Batch and jobs** runs batch files from the `batches` folder and lists every job, with a stop button that
+stops after the current video. **Footage library** shows clip counts and downloads clips from Pixabay.
+**Renders** plays and downloads finished videos; **Open output folder** opens Explorer.
 
 Close the dashboard with Ctrl+C in its window.
 

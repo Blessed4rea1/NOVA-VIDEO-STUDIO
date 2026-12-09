@@ -15,6 +15,8 @@ Built for [NOVA LINKS](https://novalinksmedia.com), a UK influencer-marketing ag
 
 ---
 
+![The production workspace with a finished render in the monitor](docs/images/workspace.png)
+
 ## What it does
 
 ```text
@@ -38,7 +40,7 @@ script / topic ─► narration (Edge-TTS, word timings) ─► scenes cut on se
 | **Per video** | `.mp4`, `.srt`, voiceover track, `.jpg` thumbnail, `.json` report (clips used, licence links, checks) |
 | **Batch** | JSON/CSV in, one folder out with `production_summary.md/.csv/.json`. A failed item never stops the batch. |
 | **Styles** | 8 JSON templates (voice, pacing, transitions, colour grade, caption mode, music mood, CTA) |
-| **Interfaces** | CLI, interactive menu, and a local web dashboard (standard library HTTP server) |
+| **Interfaces** | CLI, interactive menu, and a local production workspace in the browser (standard library HTTP server) |
 
 ## Engineering highlights
 
@@ -47,6 +49,7 @@ script / topic ─► narration (Edge-TTS, word timings) ─► scenes cut on se
 - **Broadcast-style mix.** A high-pass filter and compressor clean up the voice, a measured EBU R128 gain brings it to target loudness, and the music is sidechain-compressed under the narration before a final limiter.
 - **Relevance-ranked footage.** Clips are scored on sentence keywords, topic keywords, style keywords and category, with penalties for reuse and back-to-back repeats (`nova/footage.py`). Search queries leave out the brand name, and clips tagged with third-party logos or platforms are never downloaded or used.
 - **Safe by default.** API keys are read only from `.env` and redacted from every error message. Paid AI-video providers stay off unless you explicitly allow paid usage. Each output is fully decoded and checked before it is reported as OK.
+- **Production workspace.** A browser studio with eight guided steps: campaign, script editor with gold-emphasis preview and `.txt` drag-and-drop, style cards previewed by the engine's own graphics code, voice samples, music, footage, platform presets and end card. A live 9:16 monitor shows each render stage, then plays the result. Every control maps to an engine option and is validated on the server, and identical submissions are blocked while one is still running.
 - **Tested end to end.** Unit tests cover parsing, alignment, captions, scenes, styles, batches, secrets and providers. Two render tests then measure the finished MP4: one checks caption and audio sync, the other checks loudness and ducking depth.
 
 ## Quick start
@@ -116,6 +119,7 @@ tests/               unit tests + measured sync and audio-mix render tests
 python -m unittest discover -s tests -p "test_core.py" -v   # fast unit tests
 python tests/test_sync_e2e.py                               # renders, measures caption/audio sync
 python tests/test_audio_mix.py                              # renders, measures loudness + ducking
+python tests/test_dashboard_e2e.py                          # dashboard server + a production through its API
 ```
 
 Every push runs these on GitHub Actions (Python 3.9 and 3.12, Ubuntu 24.04, FFmpeg 6). Details are in [docs/TESTING.md](docs/TESTING.md).

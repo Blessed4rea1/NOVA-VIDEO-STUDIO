@@ -184,7 +184,7 @@ def build_command(plan: RenderPlan) -> List[str]:
     # --- caption scrim (only over footage, not the end card)
     if plan.scrim:
         args += ["-loop", "1", "-framerate", str(plan.fps), "-t", _f(total), "-i", str(plan.scrim)]
-        filters.append("[%d:v]format=rgba,setpts=PTS-STARTPTS[scrim]" % idx)
+        filters.append("[%d:v]scale=%d:%d,format=rgba,setpts=PTS-STARTPTS[scrim]" % (idx, plan.width, plan.height))
         filters.append("[%s][scrim]overlay=0:0:enable='lt(t,%s)':format=auto[vs]"
                        % (vlabel, _f(plan.content_seconds)))
         vlabel = "vs"
@@ -193,8 +193,9 @@ def build_command(plan: RenderPlan) -> List[str]:
     if plan.title_card and plan.title_seconds > 0:
         ts = plan.title_seconds
         args += ["-loop", "1", "-framerate", str(plan.fps), "-t", _f(ts), "-i", str(plan.title_card)]
-        filters.append("[%d:v]format=rgba,fade=t=in:st=0.1:d=0.45:alpha=1,fade=t=out:st=%s:d=0.55:alpha=1,"
-                       "setpts=PTS-STARTPTS[title]" % (idx, _f(max(0.6, ts - 0.55))))
+        filters.append("[%d:v]scale=%d:%d,format=rgba,fade=t=in:st=0.1:d=0.45:alpha=1,"
+                       "fade=t=out:st=%s:d=0.55:alpha=1,setpts=PTS-STARTPTS[title]"
+                       % (idx, plan.width, plan.height, _f(max(0.6, ts - 0.55))))
         filters.append("[%s][title]overlay=0:0:eof_action=pass:format=auto[vt]" % vlabel)
         vlabel = "vt"
         idx += 1

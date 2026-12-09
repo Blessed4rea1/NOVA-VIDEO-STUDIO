@@ -72,7 +72,10 @@ def run_batch(videos: List[Dict[str, Any]], defaults: Optional[Dict[str, Any]] =
 
         def cb(stage, frac, msg, _i=i, _label=label):
             if progress:
-                progress(_i, total, _label, frac, msg)
+                if getattr(progress, "wants_stage", False):
+                    progress(_i, total, _label, frac, msg, stage)
+                else:
+                    progress(_i, total, _label, frac, msg)
 
         job = dict(job)
         job.setdefault("output_name", "%02d_%s" % (i + 1, slugify(label, 50)))

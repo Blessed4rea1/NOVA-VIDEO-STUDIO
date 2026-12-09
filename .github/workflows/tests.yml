@@ -26,3 +26,5 @@ jobs:
         run: python tests/test_sync_e2e.py
       - name: Audio mix render test
         run: python tests/test_audio_mix.py
+      - name: Dashboard end-to-end test
+        run: python tests/test_dashboard_e2e.py
