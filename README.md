@@ -118,7 +118,7 @@ python tests/test_sync_e2e.py                               # renders, measures 
 python tests/test_audio_mix.py                              # renders, measures loudness + ducking
 ```
 
-Every push runs these on GitHub Actions (Python 3.9 and 3.12, Ubuntu, FFmpeg). Details are in [docs/TESTING.md](docs/TESTING.md).
+Every push runs these on GitHub Actions (Python 3.9 and 3.12, Ubuntu 24.04, FFmpeg 6). Details are in [docs/TESTING.md](docs/TESTING.md).
 
 ## Licensing
 
